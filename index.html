@@ -438,7 +438,10 @@ $('hold').onpointerup = $('hold').onpointerleave = $('hold').onpointercancel = (
 $('hold').oncontextmenu = e => e.preventDefault();
 
 if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
-init().catch(() => toast('Could not connect. Check your config, internet and Anonymous sign-in.'));
+init().catch(e => {
+  toast(`Could not connect: ${e.code || e.message}`);
+  clearTimeout(toastT); // keep the reason on screen
+});
 </script>
 </body>
 </html>
